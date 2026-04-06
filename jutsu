@@ -1,0 +1,88 @@
+package jutsupkg;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+public class jutsu {
+	
+	  public static void main(String[] args) {
+
+	        Scanner scanner = new Scanner(System.in);
+	        Map<String, String> tabelaSelos = criarTabelaSelos();
+	        List<String> selos = new ArrayList<>();
+
+	        System.out.println("tabela de selos:");
+	        exibirTabelaSelos(tabelaSelos);
+	        System.out.println("para finalizar escreve -chega-");
+
+	        while (true) {
+
+	            System.out.print("\n selo " + (selos.size() + 1) + " (ou 'chega' para finalizar): ");
+	            String entrada = scanner.nextLine().trim().toUpperCase();
+
+	            if (entrada.equalsIgnoreCase("chega")) {
+	                if (selos.size() < 4) {
+	                    System.out.println("precisa de pelo menos 4 selos, você só digitou: " + selos.size());
+	                } else {
+	                    break;
+	                }
+	            } else if (tabelaSelos.containsKey(entrada)) {
+	                selos.add(entrada);
+	            } else {
+	                System.out.println("ERRRROOOOUUUU!!!!");
+	            }
+	        }
+	        
+	        System.out.println("\n tecnica ninja secreta!:");
+	        for (String selo : selos) {
+	            System.out.println(selo + " - " + tabelaSelos.get(selo));
+	        }
+
+	        if (validarJutsu(selos)) {
+	            System.out.println("\n parabéns NINJA, você é um NINJA!");
+	        } else {
+	            System.out.println("\n jutsu não conjurado, você falhou no seu estilo NINJA!");
+	        }
+
+
+	        scanner.close();
+	    }
+
+	    public static Map<String, String> criarTabelaSelos() {
+	        Map<String, String> tabela = new HashMap<>();
+
+	        tabela.put("PR", "Pássaro");
+	        tabela.put("JV", "Javali");
+	        tabela.put("CA", "Cão");
+	        tabela.put("DR", "Dragão");
+	        tabela.put("BO", "Boi");
+	        tabela.put("TR", "Tigre");
+	        tabela.put("CB", "Cobra");
+	        tabela.put("RT", "Rato");
+	        tabela.put("CV", "Cavalo");
+	        tabela.put("MC", "Macaco");
+	        tabela.put("CL", "Coelho");
+	        tabela.put("CN", "Carneiro");
+
+	        return tabela;
+	    }
+
+	    public static void exibirTabelaSelos(Map<String, String> tabela) {
+	        for (Map.Entry<String, String> entry : tabela.entrySet()) {
+	            System.out.println(entry.getKey() + " - " + entry.getValue());
+	        }
+	    }
+
+	    public static boolean validarJutsu(List<String> selos) {
+
+	        if (selos.size() < 4) {
+	            return false;
+	        }
+
+	        String ultimoSelo = selos.get(selos.size() - 1);
+
+	        return ultimoSelo.equals("TR");
+	    }
+
+}
